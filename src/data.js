@@ -68,6 +68,17 @@ export const projectGroups = [
     ],
   },
   {
+    title: "Android",
+    projects: [
+      {
+        name: "Jikan Anime List",
+        repo: "JikanAnimeList",
+        description: "Browse anime, look them up, save your own ideas and get random picks. Group exam with a friend.",
+        tech: "Kotlin, Jetpack Compose, Room, Retrofit",
+      },
+    ],
+  },
+  {
     title: "Other",
     projects: [
       {
