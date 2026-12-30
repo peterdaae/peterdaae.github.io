@@ -54,6 +54,12 @@ export const projectGroups = [
         tech: "React Native, Expo, Firebase",
       },
       {
+        name: "SportsWorld",
+        repo: "SportsWorld",
+        description: "Football club manager where you register players and buy them with the club's budget. Group exam with a friend.",
+        tech: "React, TypeScript, C# / .NET, SQLite",
+      },
+      {
         name: "This website",
         repo: "peterdaae.github.io",
         description: "",
