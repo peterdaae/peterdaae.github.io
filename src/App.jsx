@@ -1,148 +1,71 @@
-import { useState } from "react";
-import { EMAIL, LINKS, projectGroups, skills, experience, education } from "./data";
+import { EMAIL, LINKS, projectGroups, experience, education } from "./data";
 
-const NAV = [
-  { href: "#projects", label: "Projects" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
-
-function MailIcon() {
+function Header() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  );
-}
-
-function BoltIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
-function Nav() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="nav-wrap">
-      <nav className="nav">
-        <a href="#top" className="nav-avatar" aria-label="Back to top">
-          <img src="/avatar.jpg" alt="" />
-        </a>
-        <ul className={`nav-links ${open ? "open" : ""}`}>
-          {NAV.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href={`mailto:${EMAIL}`} className="btn btn-light btn-nav">
-          <MailIcon />
-          Email
-        </a>
-        <button
-          className="nav-toggle"
-          aria-label="Menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span />
-          <span />
-        </button>
+    <header className="header">
+      <a href="#top" className="logo">Peter Daae</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href={`mailto:${EMAIL}`}>Email</a>
       </nav>
     </header>
   );
 }
 
-function Hero() {
+function Intro() {
   return (
-    <section className="hero" id="top">
-      <h1 className="hero-name" aria-label="Peter Daae">
-        Peter
-      </h1>
-      <div className="hero-content">
-        <p className="hero-tagline">
-          iOS developer in Swift &amp; SwiftUI,{" "}
-          <br />
-          building with React &amp; React Native
-        </p>
-        <div className="hero-actions">
-          <a href={`mailto:${EMAIL}`} className="btn btn-light">
-            <MailIcon />
-            Email me
-          </a>
-          <a href="#projects" className="btn btn-outline">
-            <BoltIcon />
-            See my projects
-          </a>
-        </div>
-      </div>
+    <section className="intro" id="top">
+      <img src="/avatar.jpg" alt="" className="avatar" />
+      <h1>Hi, I'm Peter.</h1>
+      <p>
+        I'm a student in Bergen who mostly makes iOS apps with Swift and SwiftUI. I also work with
+        React and React Native.
+      </p>
+      <p className="links">
+        <a href={`mailto:${EMAIL}`}>Email</a>
+        <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      </p>
     </section>
   );
 }
 
 function Projects() {
   return (
-    <section className="section" id="projects">
-      <p className="eyebrow">Projects</p>
-      <h2 className="section-title">Things I've built</h2>
+    <section id="projects">
+      <h2>Projects</h2>
       {projectGroups.map((group) => (
-        <div className="project-group" key={group.title}>
-          <h3 className="group-title">{group.title}</h3>
-          <div className="project-grid">
+        <div key={group.title} className="group">
+          <h3>{group.title}</h3>
+          <ul className="projects">
             {group.projects.map((p) => (
-              <a
-                key={p.repo}
-                href={`${LINKS.github}/${p.repo}`}
-                target="_blank"
-                rel="noreferrer"
-                className={`card ${p.featured ? "card-featured" : ""}`}
-              >
-                <div className="card-head">
-                  <h4>{p.name}</h4>
-                  <ArrowIcon />
-                </div>
-                <p>{p.description}</p>
-                <ul className="tags">
-                  {p.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </a>
+              <li key={p.repo}>
+                <a href={`${LINKS.github}/${p.repo}`} target="_blank" rel="noreferrer">
+                  {p.name}
+                </a>
+                {p.description && <span> – {p.description}</span>}
+                <span className="tech">{p.tech}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
-      <a href={`${LINKS.github}?tab=repositories`} target="_blank" rel="noreferrer" className="btn btn-outline more">
-        All projects on GitHub <ArrowIcon />
-      </a>
+      <p>
+        More on <a href={LINKS.github} target="_blank" rel="noreferrer">my GitHub</a>.
+      </p>
     </section>
   );
 }
 
-function Timeline({ items }) {
+function List({ items }) {
   return (
-    <ul className="timeline">
+    <ul className="list">
       {items.map((item) => (
-        <li key={item.role + item.period}>
+        <li key={item.text}>
           <span className="period">{item.period}</span>
-          <div>
-            <strong>{item.role}</strong> <span className="muted">· {item.place}</span>
-            {item.text && <p>{item.text}</p>}
-          </div>
+          <span>{item.text}</span>
         </li>
       ))}
     </ul>
@@ -151,81 +74,52 @@ function Timeline({ items }) {
 
 function About() {
   return (
-    <section className="section" id="about">
-      <p className="eyebrow">About</p>
-      <h2 className="section-title">Hi, I'm Peter</h2>
-      <div className="about-intro">
-        <p>
-          I'm an IT student at Kristiania in Bergen, specializing in frontend and mobile development.
-          My main focus is native iOS apps with Swift, SwiftUI and SwiftData, and I also build
-          cross-platform apps and web apps with React, React Native and TypeScript.
-        </p>
-        <p>
-          Before programming I spent years running cafés and leading teams, which taught me to stay
-          calm under pressure, solve problems quickly and care about the people using what I make. I
-          speak Norwegian and English.
-        </p>
-      </div>
-
-      <div className="skills">
-        {skills.map((s) => (
-          <div className="skill" key={s.label}>
-            <h3 className="group-title">{s.label}</h3>
-            <ul className="tags">
-              {s.items.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <div className="about-cols">
-        <div>
-          <h3 className="group-title">Experience</h3>
-          <Timeline items={experience} />
-        </div>
-        <div>
-          <h3 className="group-title">Education</h3>
-          <Timeline items={education} />
-        </div>
-      </div>
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I study IT with a focus on frontend and mobile development at Kristiania in Bergen. I like
+        making apps that are simple to use, and iOS is where I spend most of my time. Through school
+        I've also worked with Java, Kotlin, C, Python and C#/.NET.
+      </p>
+      <p>
+        Before I started programming I worked in cafés for years, a lot of it as a manager. I still
+        work shifts at Starbucks next to my studies.
+      </p>
+      <h3>Work</h3>
+      <List items={experience} />
+      <h3>Education</h3>
+      <List items={education} />
     </section>
   );
 }
 
 function Contact() {
   return (
-    <section className="section contact" id="contact">
-      <p className="eyebrow">Contact</p>
-      <h2 className="section-title">Let's work together</h2>
-      <p className="contact-text">
-        Looking for an iOS or React developer, or just want to say hi? Send me an email.
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        The easiest way to reach me is by email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
-      <a href={`mailto:${EMAIL}`} className="btn btn-light btn-big">
-        <MailIcon />
-        {EMAIL}
-      </a>
-      <ul className="socials">
-        <li><a href={LINKS.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a></li>
-        <li><a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a></li>
-        <li><a href={LINKS.stackoverflow} target="_blank" rel="noreferrer">Stack Overflow <ArrowIcon /></a></li>
-      </ul>
+      <p>
+        You can also find me on <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>,{" "}
+        <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a> and{" "}
+        <a href={LINKS.stackoverflow} target="_blank" rel="noreferrer">Stack Overflow</a>.
+      </p>
     </section>
   );
 }
 
 export default function App() {
   return (
-    <div className="page">
-      <Nav />
-      <main className="frame">
-        <Hero />
+    <>
+      <Header />
+      <main>
+        <Intro />
         <Projects />
         <About />
         <Contact />
-        <footer className="footer">© {new Date().getFullYear()} Peter Daae · Bergen, Norway</footer>
       </main>
-    </div>
+      <footer>Peter Daae, {new Date().getFullYear()}</footer>
+    </>
   );
 }

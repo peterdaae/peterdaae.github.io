@@ -10,60 +10,54 @@ export const LINKS = {
 
 export const projectGroups = [
   {
-    title: "iOS · Swift",
+    title: "iOS",
     projects: [
       {
         name: "Bergen GO!",
         repo: "BergenGO",
-        description:
-          "Location-based photo challenge and memory app. Complete challenges within 200 m, earn points and levels, and collect photos as memories. Live weather and address search from open Norwegian APIs.",
-        tags: ["SwiftUI", "SwiftData", "MapKit", "Core Location", "MVVM", "async/await"],
-        featured: true,
+        description: "Photo challenges around Bergen. You have to actually be there to complete them.",
+        tech: "SwiftUI, SwiftData, MapKit",
       },
       {
         name: "SwiftHappens",
         repo: "swiftHappens-IOS-programming",
-        description:
-          "A collection of SwiftUI features from the iOS programming course: API clients, JSON decoding, camera and photo picker, and MapKit.",
-        tags: ["SwiftUI", "REST APIs", "MapKit", "PhotosUI"],
+        description: "Small apps and exercises from my iOS course, collected in one project.",
+        tech: "SwiftUI",
       },
       {
         name: "Gym Tracker",
         repo: "gymTracker",
-        description: "A lightweight workout log. Log workouts with exercises, sets, reps and weight.",
-        tags: ["SwiftUI", "SwiftData"],
+        description: "Simple workout log for sets, reps and weight.",
+        tech: "SwiftUI, SwiftData",
       },
       {
         name: "Task List",
         repo: "taskList",
-        description:
-          "To-do app with categories, progress tracking, filtering and search.",
-        tags: ["SwiftUI", "SwiftData"],
+        description: "To-do app with categories and search.",
+        tech: "SwiftUI, SwiftData",
       },
       {
         name: "Bergen Bucket List",
         repo: "bergenBucketList",
-        description: "Discover things to do in Bergen, starting with restaurants. Work in progress.",
-        tags: ["SwiftUI"],
+        description: "Things to do in Bergen. Still working on it.",
+        tech: "SwiftUI",
       },
     ],
   },
   {
-    title: "React · React Native",
+    title: "React / React Native",
     projects: [
       {
         name: "ChallengeResolver",
         repo: "ChallengeResolver",
-        description:
-          "Cross-platform location challenge app for iOS and web. GPS radius checks, photo uploads, Google Sign-In, interactive maps, likes and comments, secured with Firebase rules.",
-        tags: ["React Native", "Expo", "TypeScript", "Firebase", "NativeWind", "React Query"],
-        featured: true,
+        description: "Location-based challenge app for iOS and web, made with a friend for an exam.",
+        tech: "React Native, Expo, Firebase",
       },
       {
-        name: "This portfolio",
+        name: "This website",
         repo: "peterdaae.github.io",
-        description: "The site you're on. Built with React and Vite, deployed to GitHub Pages with GitHub Actions.",
-        tags: ["React", "Vite", "CSS", "GitHub Actions"],
+        description: "",
+        tech: "React, Vite",
       },
     ],
   },
@@ -71,65 +65,34 @@ export const projectGroups = [
     title: "Other",
     projects: [
       {
-        name: "Algorithms & Data Structures",
+        name: "Sorting algorithms",
         repo: "PG4200-Exam-2026",
-        description:
-          "Sorting algorithms implemented and benchmarked on a real dataset: bubble, insertion, merge and quicksort with four pivot strategies.",
-        tags: ["Java", "Maven"],
+        description: "Comparing sorting algorithms on a real dataset.",
+        tech: "Java",
       },
       {
-        name: "JDBC Exam Solution",
+        name: "JDBC exam",
         repo: "jdbc-examsolution-oop",
-        description: "Object-oriented Java application backed by a MySQL database through JDBC.",
-        tags: ["Java", "JDBC", "MySQL"],
+        description: "Java app with a MySQL database.",
+        tech: "Java, MySQL",
       },
       {
         name: "Meat Market",
         repo: "meat-market-updated",
-        description: "Web application in plain JavaScript, HTML and CSS.",
-        tags: ["JavaScript", "HTML", "CSS"],
+        description: "Web assignment in plain JavaScript.",
+        tech: "JavaScript, HTML, CSS",
       },
     ],
   },
 ];
 
-export const skills = [
-  { label: "iOS", items: ["Swift", "SwiftUI", "SwiftData", "MapKit", "Core Location", "Xcode"] },
-  { label: "React", items: ["React", "React Native", "Expo", "TypeScript", "JavaScript", "Tailwind / NativeWind"] },
-  { label: "Backend & data", items: ["Firebase", "C# / .NET", "SQL", "SQLite", "REST APIs"] },
-  { label: "Also", items: ["Java", "Kotlin / Jetpack Compose", "C (C89)", "Python", "Git"] },
-];
-
 export const experience = [
-  {
-    period: "Aug 2025 – Jun 2026",
-    role: "Teaching Assistant",
-    place: "Kristiania, Bergen",
-    text: "Taught and guided first-year students in programming and web development through lab sessions and one-on-one follow-up.",
-  },
-  {
-    period: "Apr 2024 – Present",
-    role: "Shift Manager",
-    place: "Starbucks, Bergen",
-    text: "Leading shifts, delegating tasks and keeping quality high in a very busy café.",
-  },
-  {
-    period: "2019 – 2023",
-    role: "Café Manager",
-    place: "Kaffelade, Stavanger",
-    text: "Managed staff, payroll, inventory and private events.",
-  },
+  { period: "2025 – 2026", text: "Teaching assistant, Kristiania" },
+  { period: "2024 – now", text: "Shift manager, Starbucks Bergen" },
+  { period: "2019 – 2023", text: "Café manager, Kaffelade Stavanger" },
 ];
 
 export const education = [
-  {
-    period: "2024 – 2027",
-    role: "Bachelor in IT – Frontend and Mobile Development",
-    place: "Kristiania, Bergen",
-  },
-  {
-    period: "2023 – 2024",
-    role: "Computer Engineering",
-    place: "Universidad Europea",
-  },
+  { period: "2024 – 2027", text: "Bachelor in IT, frontend and mobile development, Kristiania" },
+  { period: "2023 – 2024", text: "Computer engineering, Universidad Europea" },
 ];
