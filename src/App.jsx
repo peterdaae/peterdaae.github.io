@@ -75,7 +75,7 @@ function Hero() {
       </h1>
       <div className="hero-content">
         <p className="hero-tagline">
-          iOS developer in Swift &amp; SwiftUI,
+          iOS developer in Swift &amp; SwiftUI,{" "}
           <br />
           building with React &amp; React Native
         </p>
