@@ -3,13 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Peter Daae – iOS developer in Swift and SwiftUI, also building with React and React Native. Based in Bergen, Norway." />
-    <meta name="theme-color" content="#13213a" />
+    <meta name="description" content="Peter Daae – IT student in Bergen, Norway, making iOS apps with Swift and SwiftUI and full-stack projects with React and TypeScript." />
+    <script>
+      // Runs before the page is drawn, so the saved choices apply at once.
+      (function () {
+        var theme, motion;
+        try {
+          theme = localStorage.getItem("theme");
+          motion = localStorage.getItem("motion");
+        } catch (e) {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        if (motion !== "on" && motion !== "off") {
+          motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.motion = motion;
+      })();
+    </script>
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <title>Peter Daae</title>

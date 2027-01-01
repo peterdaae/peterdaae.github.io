@@ -8,6 +8,7 @@ export const LINKS = {
   stackoverflow: "https://stackoverflow.com/users/32412504",
 };
 
+// Projects with featured: true are shown first, under "Selected projects".
 export const projectGroups = [
   {
     title: "iOS",
@@ -15,6 +16,7 @@ export const projectGroups = [
       {
         name: "Bergen GO!",
         repo: "BergenGO",
+        featured: true,
         description: "Photo challenges around Bergen. You have to actually be there to complete them.",
         tech: "SwiftUI, SwiftData, MapKit",
       },
@@ -50,12 +52,14 @@ export const projectGroups = [
       {
         name: "ChallengeResolver",
         repo: "ChallengeResolver",
+        featured: true,
         description: "Location-based challenge app for iOS and web, made with a friend for an exam.",
         tech: "React Native, Expo, Firebase",
       },
       {
         name: "SportsWorld",
         repo: "SportsWorld",
+        featured: true,
         description: "Football club manager where you register players and buy them with the club's budget. Group exam with a friend.",
         tech: "React, TypeScript, C# / .NET, SQLite",
       },
@@ -106,7 +110,8 @@ export const projectGroups = [
 export const experience = [
   { period: "2025 – 2026", text: "Teaching assistant, Kristiania" },
   { period: "2024 – now", text: "Shift manager, Starbucks Bergen" },
-  { period: "2019 – 2023", text: "Café manager, Kaffelade Stavanger" },
+  { period: "2022 – 2023", text: "Café manager, Kaffelade Stavanger" },
+  { period: "2019 – 2021", text: "Barista and manager, Kaffelade Stavanger" },
 ];
 
 export const education = [

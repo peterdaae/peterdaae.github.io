@@ -1,6 +1,6 @@
 # peterdaae.github.io
 
-My portfolio site: iOS development in Swift and SwiftUI, plus React and React Native.
+My portfolio site: iOS apps in Swift and SwiftUI, and full-stack projects with React and TypeScript.
 
 Live at **https://peterdaae.github.io**
 
